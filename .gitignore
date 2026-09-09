@@ -13,4 +13,5 @@ output/
 .sensei/
 .env
 .pypirc
+.idea
 
