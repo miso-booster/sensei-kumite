@@ -1,8 +1,9 @@
 name: Publish to PyPI
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - "*"
 
 permissions:
   contents: read
@@ -24,9 +25,9 @@ jobs:
       - name: Install build tools
         run: python -m pip install build twine
 
-      - name: Verify release version
+      - name: Verify tag version
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.ref_name }}
         run: |
           python - <<'PY'
           import ast
