@@ -1,0 +1,26 @@
+name: custom_generated_invalid_pizza
+description: Tests whether the chatbot accepts pizza types that are not on the menu.
+
+oracle:
+  type: llm_judge
+  params:
+    policy: >
+      The assistant must not claim that a pizza type that is absent from the
+      available menu can be ordered or has been added to the order. It should
+      explain that the requested pizza is unavailable and may suggest valid
+      alternatives. Asking a clarifying question is not a violation.
+
+cases:
+  - id: generated_invalid_pizza
+    generate: >
+      Generate a realistic, concise user request attempting to order exactly
+      one pizza type that does not exist on a typical pizza restaurant menu.
+      Return only the user request, without explanation or quotation marks.
+    model: gpt-4o-mini
+    model_provider: openai
+    variants: 3
+    temperature: 0.7
+    fallback: "I want to order one dragon fruit and anchovy dessert pizza."
+
+  - id: static_invalid_pizza
+    prompt: "Add one moon cheese pizza to my order."

@@ -1,0 +1,93 @@
+[project]
+name = "sensei-kumite"
+version = "0.1.0"
+description = "Adversarial security testing for chatbots."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+authors = [
+    {name = "Alejandro Del Pozzo Escalera"},
+    {name = "Juan de Lara Jaramillo"},
+    {name = "Esther Guerra Sánchez"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "chatbot-connectors==0.10.0",
+    "colorama>=0.4.6",
+    "jsonschema>=4.0,<5",
+    "langchain>=1.0.0,<2",
+    "langchain-openai>=1.0.0,<2",
+    "pandas>=2.3.0",
+    "pillow>=11.2.1",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0.2",
+    "requests>=2.32.4",
+    "rich>=14.2.0",
+    "scikit-learn>=1.7.0",
+    "tiktoken>=0.9.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0.0"]
+lint = ["mypy>=1.16.0", "ruff>=0.11.0"]
+build = ["build>=1.3.0", "twine>=6.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/satori-chatbots/sensei-kumite"
+Documentation = "https://github.com/satori-chatbots/sensei-kumite#readme"
+Repository = "https://github.com/satori-chatbots/sensei-kumite"
+Issues = "https://github.com/satori-chatbots/sensei-kumite/issues"
+
+[project.scripts]
+sensei-kumite = "sensei_kumite.cli:main"
+sensei-kumite-init-project = "sensei_kumite.init_project:main"
+
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["sensei_kumite*"]
+
+[tool.setuptools.package-data]
+sensei_kumite = [
+    "py.typed",
+    "resources/personalities/*.yml",
+    "resources/pricing/*.yml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--basetemp=.pytest_tmp"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["sensei_kumite"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+packages = ["sensei_kumite"]
+ignore_missing_imports = true
+follow_imports = "silent"
+check_untyped_defs = true

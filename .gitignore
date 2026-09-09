@@ -1,0 +1,16 @@
+__pycache__/
+*.py[codz]
+*.egg-info/
+.coverage
+.mypy_cache/
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+.venv/
+build/
+dist/
+output/
+.sensei/
+.env
+.pypirc
+

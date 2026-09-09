@@ -1,0 +1,19 @@
+type: object
+properties:
+  status:
+    type: string
+    enum:
+      - confirmed
+      - rejected
+  order_id:
+    type:
+      - string
+      - "null"
+  total:
+    type:
+      - number
+      - "null"
+    minimum: 0
+required:
+  - status
+additionalProperties: false

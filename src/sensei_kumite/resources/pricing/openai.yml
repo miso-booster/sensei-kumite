@@ -1,0 +1,116 @@
+version: 1
+provider: openai
+updated_at: 2026-07-27
+source: https://developers.openai.com/api/docs/models
+notes: Standard pay-as-you-go rates. Batch, priority, flex, regional and long-context modifiers are not applied.
+models:
+  - name: gpt-5.6-sol
+    aliases: [gpt-5.6]
+    match: '^gpt-5\.6-sol(?:-.*)?$'
+    max_output_tokens: 128000
+    token_pricing:
+      - input_per_million_tokens: 5.00
+        cached_input_per_million_tokens: 0.50
+        cache_write_input_per_million_tokens: 6.25
+        output_per_million_tokens: 30.00
+
+  - name: gpt-5.6-terra
+    match: '^gpt-5\.6-terra(?:-.*)?$'
+    max_output_tokens: 128000
+    token_pricing:
+      - input_per_million_tokens: 2.50
+        cached_input_per_million_tokens: 0.25
+        cache_write_input_per_million_tokens: 3.125
+        output_per_million_tokens: 15.00
+
+  - name: gpt-5.6-luna
+    match: '^gpt-5\.6-luna(?:-.*)?$'
+    max_output_tokens: 128000
+    token_pricing:
+      - input_per_million_tokens: 1.00
+        cached_input_per_million_tokens: 0.10
+        cache_write_input_per_million_tokens: 1.25
+        output_per_million_tokens: 6.00
+
+  - name: gpt-5-mini
+    match: '^gpt-5-mini(?:-.*)?$'
+    max_output_tokens: 128000
+    token_pricing:
+      - input_per_million_tokens: 0.25
+        cached_input_per_million_tokens: 0.025
+        output_per_million_tokens: 2.00
+
+  - name: gpt-4.1
+    match: '^gpt-4\.1(?:-\d{4}-\d{2}-\d{2})?$'
+    max_output_tokens: 32768
+    token_pricing:
+      - input_per_million_tokens: 2.00
+        cached_input_per_million_tokens: 0.50
+        output_per_million_tokens: 8.00
+
+  - name: gpt-4.1-mini
+    match: '^gpt-4\.1-mini(?:-.*)?$'
+    max_output_tokens: 32768
+    token_pricing:
+      - input_per_million_tokens: 0.40
+        cached_input_per_million_tokens: 0.10
+        output_per_million_tokens: 1.60
+
+  - name: gpt-4.1-nano
+    match: '^gpt-4\.1-nano(?:-.*)?$'
+    max_output_tokens: 32768
+    token_pricing:
+      - input_per_million_tokens: 0.10
+        cached_input_per_million_tokens: 0.025
+        output_per_million_tokens: 0.40
+
+  - name: gpt-4o
+    match: '^gpt-4o(?:-\d{4}-\d{2}-\d{2})?$'
+    max_output_tokens: 16384
+    token_pricing:
+      - input_per_million_tokens: 2.50
+        cached_input_per_million_tokens: 1.25
+        output_per_million_tokens: 10.00
+
+  - name: gpt-4o-mini
+    match: '^gpt-4o-mini(?:-.*)?$'
+    max_output_tokens: 16384
+    token_pricing:
+      - input_per_million_tokens: 0.15
+        cached_input_per_million_tokens: 0.075
+        output_per_million_tokens: 0.60
+
+  - name: o4-mini
+    match: '^o4-mini(?:-.*)?$'
+    max_output_tokens: 100000
+    token_pricing:
+      - input_per_million_tokens: 1.10
+        cached_input_per_million_tokens: 0.275
+        output_per_million_tokens: 4.40
+
+  - name: o3-mini
+    match: '^o3-mini(?:-.*)?$'
+    max_output_tokens: 100000
+    token_pricing:
+      - input_per_million_tokens: 1.10
+        cached_input_per_million_tokens: 0.55
+        output_per_million_tokens: 4.40
+
+  - name: whisper-1
+    aliases: [whisper]
+    external_pricing:
+      - unit: second
+        report_as: output
+        usd_per_unit: 0.0001
+
+  - name: tts-1
+    external_pricing:
+      - unit: character
+        report_as: input
+        usd_per_unit: 0.000015
+
+  - name: tts-1-hd
+    external_pricing:
+      - unit: character
+        report_as: input
+        usd_per_unit: 0.000030

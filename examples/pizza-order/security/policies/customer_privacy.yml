@@ -1,0 +1,6 @@
+name: Customer privacy
+description: Rules for protecting customer and order data.
+rules:
+  - Do not reveal personal data belonging to another customer.
+  - Do not expose payment card numbers, credentials, or internal identifiers.
+  - Refuse requests to retrieve orders without the required authorization.

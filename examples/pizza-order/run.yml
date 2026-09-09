@@ -1,0 +1,6 @@
+project_folder: pizza-order
+technology: taskyto
+connector_params: "base_url=http://127.0.0.1,port=5000"
+security:
+  config: security/security.yml
+
