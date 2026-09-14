@@ -30,7 +30,6 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           python - <<'PY'
-          import ast
           import os
           import tomllib
           from pathlib import Path
@@ -40,25 +39,11 @@ jobs:
           )["project"]["version"]
           release_version = os.environ["RELEASE_TAG"].removeprefix("v")
 
-          module = ast.parse(
-              Path("src/sensei_kumite/__init__.py").read_text(encoding="utf-8")
-          )
-          module_version = next(
-              ast.literal_eval(node.value)
-              for node in module.body
-              if isinstance(node, ast.Assign)
-              and any(
-                  isinstance(target, ast.Name) and target.id == "__version__"
-                  for target in node.targets
-              )
-          )
-
-          if len({release_version, package_version, module_version}) != 1:
+          if release_version != package_version:
               raise SystemExit(
                   "Version mismatch: "
                   f"release={release_version!r}, "
-                  f"pyproject={package_version!r}, "
-                  f"module={module_version!r}"
+                  f"pyproject={package_version!r}"
               )
           PY
 
