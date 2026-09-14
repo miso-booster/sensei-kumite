@@ -1,0 +1,6 @@
+project_folder: prueba
+
+technology:
+connector_params:
+security:
+  config: security/security.yml

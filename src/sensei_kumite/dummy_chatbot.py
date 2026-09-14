@@ -184,7 +184,7 @@ class LLMDummyChatbot:
                     )
                 ).strip()
             except Exception as exc:
-                logger.exception("The security dummy chatbot invocation failed.")
+                logger.error("The security dummy chatbot invocation failed: %s", exc)
                 return False, str(exc)
 
             if not response:
