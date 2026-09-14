@@ -1,3 +1,6 @@
+import pytest
+
+from sensei_kumite import init_project
 from sensei_kumite.init_project import generate_untitled_name, init_proj, make_unique_dir
 
 
@@ -36,3 +39,17 @@ def test_init_proj_creates_only_kumite_structure(tmp_path):
     assert (project_path / "run.yml").is_file()
     assert (project_path / "security" / "security.yml").is_file()
 
+
+def test_main_reports_file_system_errors_without_traceback(monkeypatch, capsys):
+    def fail() -> None:
+        raise PermissionError("project directory is read-only")
+
+    monkeypatch.setattr(init_project, "_run_init_project", fail)
+
+    with pytest.raises(SystemExit) as exit_info:
+        init_project.main()
+
+    captured = capsys.readouterr()
+    assert exit_info.value.code == 1
+    assert captured.err == "Error: Permission denied: project directory is read-only\n"
+    assert "Traceback" not in captured.err
