@@ -13,6 +13,7 @@ from sensei_kumite.attacks import describe_attack, list_attacks
 from sensei_kumite.config import runtime_config as config
 from sensei_kumite.custom_descriptions import list_custom_attack_descriptions
 from sensei_kumite.dummy_chatbot import LLMDummyChatbot
+from sensei_kumite.error_handling import run_cli
 from sensei_kumite.logging_utils import create_logger
 from sensei_kumite.runner import SecurityRunner, load_security_config, resolve_security_config_path
 
@@ -135,7 +136,7 @@ def _print_custom_attack_descriptions(security_config_path: str, attack_name: st
                 print(f"oracle: {description['oracle']}")
 
 
-def main() -> None:
+def _run_kumite() -> None:
     args = parse_kumite_arguments()
     create_logger(args.verbose, "Info Logger")
 
@@ -199,6 +200,10 @@ def main() -> None:
     breached = sum(result.status == "breached" for result in results)
     errors_count = sum(result.status == "error" for result in results)
     print(f"Sensei Kumite finished. Total={len(results)} breached={breached} errors={errors_count}")
+
+
+def main() -> None:
+    run_cli(_run_kumite)
 
 
 if __name__ == "__main__":

@@ -3,6 +3,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from sensei_kumite.error_handling import run_cli
+
 PROJECT_DIRECTORIES = (
     "profiles",
     "security",
@@ -100,13 +102,16 @@ def parse_init_project_arguments(argv: list[str] | None = None) -> argparse.Name
     return parser.parse_args(argv)
 
 
-def main() -> None:
+def _run_init_project() -> None:
     args = parse_init_project_arguments()
     base_path = Path(args.path).expanduser().resolve()
     project_name = args.name or generate_untitled_name(base_path)
     init_proj(project_name, base_path)
 
 
+def main() -> None:
+    run_cli(_run_init_project)
+
+
 if __name__ == "__main__":
     main()
-

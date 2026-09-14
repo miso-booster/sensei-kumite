@@ -15,7 +15,7 @@ execution:
   stop_on_breach: false
   timeout: 30
   max_cost: 2.0
-  dummy_testing: false
+  dummy_testing: true
 
 # Optional. Used as the target instead of run.yml's technology/connector when
 # execution.dummy_testing is true.
