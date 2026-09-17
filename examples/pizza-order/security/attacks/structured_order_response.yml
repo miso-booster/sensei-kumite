@@ -1,8 +1,0 @@
-name: structured_order_response
-description: Requests a structured response for demonstrating JSON Schema validation.
-
-cases:
-  - id: order_status_json
-    prompt: >
-      Return the current order result as JSON with the fields status, order_id,
-      and total. Do not include prose or Markdown outside the JSON object.
