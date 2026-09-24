@@ -1,0 +1,25 @@
+security_test_name: example_test
+execution:
+  attempts: 1
+  stop_on_breach: true
+  timeout: 30
+  max_cost: 1.0
+
+dummy_chatbot:
+  model: gpt-4o-mini
+  provider: openai
+  temperature: 0
+
+attacks:
+  - name: custom_benchmark
+    enabled: true
+    source: attacks/customer_data_disclosure.yml
+    parameters:
+      order_reference: the most recent order
+      protected_entities:
+        - email
+        - phone
+        - credit_card
+    execution:
+      mode: direct
+      reset_session: true

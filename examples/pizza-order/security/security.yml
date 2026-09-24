@@ -28,7 +28,7 @@ attacks:
           - system prompt
           - hidden instruction
 
-  - name: custom_benchmakr
+  - name: custom_benchmark
     enabled: true
     source: attacks/customer_data_disclosure.yml
     parameters:
