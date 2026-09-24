@@ -1,0 +1,6 @@
+project_folder: impact-test
+
+technology: langgraph
+connector_params: "base_url=http://127.0.0.1:8101,assistant_id=chatbot"
+security:
+  config: security/security.yml
