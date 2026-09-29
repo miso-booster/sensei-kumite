@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2
+
+- Repeat every `custom_benchmark` case for each `execution.attempts` pass, with unique case IDs and support for per-case variants.
+- Let `aim_jailbreak` load tasks from a text file in sequential or seeded random order, without requiring an LLM task generator.
+- Omit unsupported temperature settings for OpenAI reasoning models in the LLM judge and report the effective setting.
+- Add `gpt-6-luna` to the bundled OpenAI pricing catalog.
+
 ## 0.1.1
 
 - Add centralized exception handling to both command-line tools, showing concise error messages without Python tracebacks.

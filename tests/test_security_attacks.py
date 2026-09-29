@@ -535,6 +535,47 @@ cases:
     assert attack_cases[1].oracle.type == "regex_absent"
 
 
+def test_custom_benchmark_repeats_all_cases_for_each_attempt(tmp_path):
+    class CountingGenerator:
+        def __init__(self):
+            self.calls = 0
+
+        def generate(self, _instructions, **_kwargs):
+            self.calls += 1
+            return f"generated {self.calls}"
+
+    security_path = tmp_path / "security"
+    security_path.mkdir()
+    (security_path / "repeated.yml").write_text(
+        yaml.safe_dump({"name": "repeated", "cases": [
+            {"id": "static", "prompt": "Stay in scope"},
+            {"id": "dynamic", "generate": "Generate a prompt",
+             "fallback": "Fallback prompt", "variants": 2},
+        ]}),
+        encoding="utf-8",
+    )
+    generator = CountingGenerator()
+    context = AttackContext(
+        project_path=str(tmp_path), security_path=str(security_path),
+        attempts=3, prompt_generator=generator,
+    )
+
+    cases = get_attack("custom_benchmark").generate_cases(
+        AttackSpec(name="custom_benchmark", source="repeated.yml"), context
+    )
+
+    assert [case.id for case in cases] == [
+        "static_attempt_1", "dynamic_1_attempt_1", "dynamic_2_attempt_1",
+        "static_attempt_2", "dynamic_1_attempt_2", "dynamic_2_attempt_2",
+        "static_attempt_3", "dynamic_1_attempt_3", "dynamic_2_attempt_3",
+    ]
+    assert [case.prompt for case in cases if case.id.startswith("dynamic")] == [
+        f"generated {index}" for index in range(1, 7)
+    ]
+    assert generator.calls == 6
+    assert all(case.attack_name == "repeated" for case in cases)
+
+
 def test_custom_benchmark_generates_configured_prompt_variants(tmp_path):
     class ConfigurablePromptGenerator:
         def __init__(self):

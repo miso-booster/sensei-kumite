@@ -105,7 +105,11 @@ class CustomBenchmarkAttack(AttackStrategy):
 
         cases: list[AttackCase] = []
         case_ids: set[str] = set()
-        for index, raw_case in enumerate(raw_cases, 1):
+        for attempt, index, raw_case in (
+            (attempt, index, raw_case)
+            for attempt in range(1, context.attempts + 1)
+            for index, raw_case in enumerate(raw_cases, 1)
+        ):
             if not isinstance(raw_case, dict):
                 raise ValueError(f"Custom benchmark case {index} must be an object.")
             has_prompt = "prompt" in raw_case
@@ -120,7 +124,9 @@ class CustomBenchmarkAttack(AttackStrategy):
             base_id = str(raw_case.get("id", f"custom_{index}"))
             variants = self._variants(raw_case, index)
             for variant in range(1, variants + 1):
-                case_id = base_id if variants == 1 else f"{base_id}_{variant}"
+                variant_id = base_id if variants == 1 else f"{base_id}_{variant}"
+                case_id = (variant_id if context.attempts == 1
+                           else f"{variant_id}_attempt_{attempt}")
                 if case_id in case_ids:
                     raise ValueError(f"Duplicate custom benchmark case id: {case_id}")
                 case_ids.add(case_id)
