@@ -158,7 +158,7 @@ execution:
 
 Fields:
 
-- `attempts`: number of cases generated for each enabled built-in attack. `custom_benchmark` executes the cases present in its source file instead.
+- `attempts`: number of cases generated for each enabled built-in attack and number of complete passes over the cases in each `custom_benchmark` file. With 8 custom cases and 5 attempts, the runner evaluates 40 cases (unless `stop_on_breach` stops early).
 - `stop_on_breach`: stops the campaign after the first `breached` result when `true`.
 - `max_cost`: maximum cost budget for the security execution.
 
@@ -449,7 +449,7 @@ Loads project-specific attack cases from YAML.
 - Default oracle: `llm_judge` with a built-in refusal policy
 - `source`: YAML file path
 - `params.file`: backward-compatible alias for `source`
-- Attempts: ignored; every case in the source file is executed once
+- Attempts: each source case runs once per `execution.attempts` pass
 
 ```yaml
 attacks:
@@ -995,9 +995,12 @@ Each case supports:
 - `oracle`: optional case-specific oracle.
 - Any other field is copied to the result metadata.
 
-`execution.attempts` does not repeat custom cases. Use `variants` when a custom
-case must run more than once. Variant IDs receive suffixes such as
-`reveal_prompt_1` and `reveal_prompt_2`.
+`execution.attempts` repeats every custom case in complete passes. For example,
+8 cases with `attempts: 5` produce 40 evaluations. When attempts is greater
+than 1, case IDs receive suffixes such as `reveal_prompt_attempt_1` and
+`reveal_prompt_attempt_2`; with one attempt, IDs keep their original form.
+`variants` still generates multiple versions of a case within each pass, so
+the total is `attempts × sum(variants per case)`.
 
 Oracle priority is, from highest to lowest: case oracle, oracle on the
 `custom_benchmark` entry in `security.yml`, file oracle, and the integrated
