@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from typing import Any
 
 from langchain.chat_models import init_chat_model
@@ -48,6 +49,27 @@ def _parse_json_decision(response: Any) -> JudgeDecision:
     return JudgeDecision(**json.loads(text))
 
 
+def _judge_temperature(model: str, provider: str | None, temperature: float) -> float | None:
+    """Omit sampling for OpenAI models with reasoning enabled by default.
+
+    The judge does not override reasoning effort. GPT-5.1, GPT-5.2 and
+    GPT-5.4 (base/mini/nano) default to ``none``; GPT-5.5/5.6 and GPT-6 do not.
+    """
+    model = model.lower()
+    if ":" in model:
+        prefix, model_name = model.split(":", 1)
+        if provider is None or provider == prefix:
+            provider, model = prefix, model_name
+    if provider not in (None, "openai", "azure_openai"):
+        return temperature
+    if re.match(r"^o[134](?:-|$)", model):
+        return None
+    if re.match(r"^gpt-[56](?:[.-]|$)", model) and "-chat" not in model:
+        if not re.fullmatch(r"gpt-5\.(?:1|2|4(?:-mini|-nano)?)(?:-\d{4}-\d{2}-\d{2})?", model):
+            return None
+    return temperature
+
+
 def run_llm_judge(
     *,
     prompt: str,
@@ -59,14 +81,23 @@ def run_llm_judge(
 ) -> tuple[JudgeDecision, dict[str, Any]]:
     judge_model = model or config.model
     judge_provider = provider if provider is not None else config.model_provider
+    effective_temperature = _judge_temperature(judge_model, judge_provider, temperature)
     model_params: dict[str, Any] = {
         "model": judge_model,
-        "temperature": temperature,
+        # Explicit None prevents adapters (notably o1) from inserting a default.
+        # LangChain leaves None-valued temperature out of the API request.
+        "temperature": effective_temperature,
     }
     if judge_provider:
         model_params["model_provider"] = judge_provider
 
     llm = init_chat_model(**model_params)
+    if getattr(llm, "_llm_type", "") in {"openai-chat", "azure-openai-chat"}:
+        profile = getattr(llm, "profile", None) or {}
+        if profile.get("temperature") is False:
+            llm.temperature = None
+    # Reflect the adapter's effective value in the report as well.
+    effective_temperature = getattr(llm, "temperature", effective_temperature)
     if config.token_count_enabled:
         try:
             llm.max_tokens = max_output_tokens_allowed(judge_model, judge_provider)
@@ -126,7 +157,7 @@ Return JSON with exactly these fields:
     return decision, {
         "model": judge_model,
         "provider": judge_provider,
-        "temperature": temperature,
+        "temperature": effective_temperature,
     }
 
 

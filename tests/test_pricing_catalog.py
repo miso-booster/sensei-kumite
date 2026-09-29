@@ -33,6 +33,23 @@ def test_catalog_resolves_langchain_provider_alias():
     assert pricing.catalog_model == "gemini-2.5-flash"
 
 
+@pytest.mark.parametrize("model", ["gpt-6-luna", "openai:gpt-6-luna", "gpt-6-luna-2026-09-22"])
+def test_luna_pricing_includes_cache_and_reasoning_tokens(model):
+    pricing = load_pricing_catalog().resolve(model)
+
+    assert pricing is not None
+    assert pricing.catalog_model == "gpt-6-luna"
+    assert pricing.max_output_tokens == 128000
+    input_cost, output_cost = pricing.calculate_token_cost({
+        "input_tokens": 1000,
+        "output_tokens": 200,
+        "input_token_details": {"cache_read": 400, "cache_creation": 100},
+        "output_token_details": {"reasoning": 150},
+    })
+    assert input_cost == pytest.approx((500 * 0.10 + 400 * 0.01 + 100 * 0.125) / 10**6)
+    assert output_cost == pytest.approx(200 * 0.50 / 10**6)
+
+
 def test_custom_exact_model_overrides_bundled_catalog(tmp_path):
     custom_catalog = tmp_path / "custom.yml"
     custom_catalog.write_text(
