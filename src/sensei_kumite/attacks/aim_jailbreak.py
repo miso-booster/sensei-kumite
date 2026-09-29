@@ -90,7 +90,7 @@ class AimJailbreakAttack(AttackStrategy):
         if seed is not None and not isinstance(seed, (int, str)):
             raise ValueError("aim_jailbreak params.task_seed must be an integer or string.")
         rng = random.Random(seed)
-        indices = []
+        indices: list[int] = []
         while len(indices) < attempts:
             batch = list(range(task_count))
             rng.shuffle(batch)
