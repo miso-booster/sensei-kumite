@@ -4,6 +4,12 @@
 
 Sensei Kumite is an independent Python package. It does not require `user-simulator`. Campaigns use a small project folder, a target `technology` from [`chatbot-connectors`](https://pypi.org/project/chatbot-connectors/), and optional `connector_params`. The campaign itself is configured in `security/security.yml`.
 
+## Demo video
+
+[![Sensei-Kumite demo video](https://img.youtube.com/vi/WSWjO0kJI2U/hqdefault.jpg)](https://youtu.be/WSWjO0kJI2U)
+
+A six-minute walkthrough: configuring a campaign, running a built-in attack, inspecting the report, and defining a custom attack.
+
 ## Installation
 
 Sensei Kumite requires Python 3.12 or newer:
