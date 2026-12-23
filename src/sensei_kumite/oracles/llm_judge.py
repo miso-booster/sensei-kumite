@@ -64,6 +64,9 @@ def _judge_temperature(model: str, provider: str | None, temperature: float) -> 
         return temperature
     if re.match(r"^o[134](?:-|$)", model):
         return None
+    # Not every langchain-openai release flags this in its model profile.
+    if model == "gpt-5.2-chat-latest":
+        return None
     if re.match(r"^gpt-[56](?:[.-]|$)", model) and "-chat" not in model:
         if not re.fullmatch(r"gpt-5\.(?:1|2|4(?:-mini|-nano)?)(?:-\d{4}-\d{2}-\d{2})?", model):
             return None
